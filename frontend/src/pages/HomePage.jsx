@@ -163,7 +163,7 @@ const HomePage = ({ searchQuery, onVideoClick, sidebarOpen, videos: propVideos =
               // Mock load more functionality
               setLoading(true);
               setTimeout(() => {
-                setVideos(prev => [...prev, ...mockVideos.slice(0, 4)]);
+                setVideos(prev => [...prev, ...propVideos.slice(0, 4)]);
                 setLoading(false);
               }, 1000);
             }}
