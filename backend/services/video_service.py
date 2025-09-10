@@ -13,11 +13,17 @@ from models.user import UserPublic
 
 class VideoService:
     def __init__(self):
-        self.db = get_database()
+        self._db = None
         self.upload_dir = "uploads/videos"
         self.thumbnail_dir = "uploads/thumbnails"
         os.makedirs(self.upload_dir, exist_ok=True)
         os.makedirs(self.thumbnail_dir, exist_ok=True)
+    
+    @property
+    def db(self):
+        if self._db is None:
+            self._db = get_database()
+        return self._db
     
     async def create_video(self, video_data: VideoCreate, owner_id: str, video_file: UploadFile) -> VideoPublic:
         """Create a new video."""
