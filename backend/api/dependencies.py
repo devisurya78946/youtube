@@ -7,9 +7,15 @@ from services.auth_service import AuthService
 from models.user import UserInDB
 
 security = HTTPBearer()
-auth_service = AuthService()
 
-async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> UserInDB:
+def get_auth_service():
+    """Get auth service instance."""
+    return AuthService()
+
+async def get_current_user(
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+    auth_service: AuthService = Depends(get_auth_service)
+) -> UserInDB:
     """Get current authenticated user."""
     try:
         payload = verify_token(credentials.credentials)
