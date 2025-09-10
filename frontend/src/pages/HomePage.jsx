@@ -43,10 +43,10 @@ const HomePage = ({ searchQuery, onVideoClick, sidebarOpen, videos: propVideos =
     // Mock filter functionality
     setTimeout(() => {
       if (filter === 'All') {
-        setVideos(mockVideos);
+        setVideos(propVideos);
       } else {
         // Mock filtering - in real app this would filter by category
-        const shuffled = [...mockVideos].sort(() => Math.random() - 0.5);
+        const shuffled = [...propVideos].sort(() => Math.random() - 0.5);
         setVideos(shuffled);
       }
       setLoading(false);
