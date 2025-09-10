@@ -147,7 +147,7 @@ const VideoPlayerPage = ({ videoId, onVideoClick, sidebarOpen, user = mockUser }
                   }`}
                 >
                   <ThumbsUp className="h-4 w-4 mr-2" />
-                  {parseInt(video.likes?.replace('K', '000').replace('M', '000000') || '0') + (isLiked ? 1 : 0)}
+                  {video.likes + (isLiked ? 1 : 0)}
                 </Button>
                 <div className="w-px h-6 bg-gray-300"></div>
                 <Button
