@@ -123,7 +123,7 @@ const Header = ({ onToggleSidebar, onSearch, user = mockUser }) => {
           
           <div className="flex items-center space-x-2 cursor-pointer hover:bg-gray-100 rounded-full p-1">
             <Avatar className="h-8 w-8">
-              <AvatarImage src={user.avatar} alt={user.name} />
+              <AvatarImage src={user?.avatar} alt={user?.name || 'User'} />
               <AvatarFallback>
                 <User className="h-4 w-4" />
               </AvatarFallback>
