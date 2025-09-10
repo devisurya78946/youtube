@@ -11,7 +11,13 @@ from models.user import UserCreate, UserInDB, UserPublic, LoginRequest
 
 class AuthService:
     def __init__(self):
-        self.db = get_database()
+        self._db = None
+    
+    @property
+    def db(self):
+        if self._db is None:
+            self._db = get_database()
+        return self._db
     
     async def create_user(self, user_data: UserCreate) -> UserPublic:
         """Create a new user."""
