@@ -4,8 +4,8 @@ import { Button } from '../components/ui/button';
 import VideoCard from '../components/VideoCard';
 import { mockVideos } from '../mockData';
 
-const HomePage = ({ searchQuery, onVideoClick, sidebarOpen }) => {
-  const [videos, setVideos] = useState(mockVideos);
+const HomePage = ({ searchQuery, onVideoClick, sidebarOpen, videos: propVideos = mockVideos }) => {
+  const [videos, setVideos] = useState(propVideos);
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [loading, setLoading] = useState(false);
 
