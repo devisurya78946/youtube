@@ -23,7 +23,7 @@ const HomePage = ({ searchQuery, onVideoClick, sidebarOpen, videos: propVideos =
       setLoading(true);
       // Mock search functionality
       setTimeout(() => {
-        const filteredVideos = mockVideos.filter(video =>
+        const filteredVideos = propVideos.filter(video =>
           video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
           video.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
           video.channel.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -32,9 +32,9 @@ const HomePage = ({ searchQuery, onVideoClick, sidebarOpen, videos: propVideos =
         setLoading(false);
       }, 500);
     } else {
-      setVideos(mockVideos);
+      setVideos(propVideos);
     }
-  }, [searchQuery]);
+  }, [searchQuery, propVideos]);
 
   const handleFilterClick = (filter) => {
     setSelectedFilter(filter);
