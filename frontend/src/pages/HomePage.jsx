@@ -15,6 +15,10 @@ const HomePage = ({ searchQuery, onVideoClick, sidebarOpen, videos: propVideos =
   ];
 
   useEffect(() => {
+    setVideos(propVideos);
+  }, [propVideos]);
+
+  useEffect(() => {
     if (searchQuery) {
       setLoading(true);
       // Mock search functionality
